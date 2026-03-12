@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Projeto DevOps Cloud</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; text-align: center; padding: 50px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        h1 { color: #333; }
+        #mensagem { color: #007bff; font-size: 1.2em; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Mensagem do Banco de Dados:</h1>
+        <p id="mensagem">Carregando...</p>
+    </div>
+
+    <script>
+        // Faz a requisição para a sua API no Render
+        fetch('https://meu-projeto-devops.onrender.com/mensagens')
+            .then(response => response.json())
+            .then(data => {
+                // Pega o texto da primeira mensagem que veio do Supabase
+                document.getElementById('mensagem').innerText = data.mensagens[0].texto;
+            })
+            .catch(error => {
+                document.getElementById('mensagem').innerText = "Erro ao carregar mensagem!";
+                console.error(error);
+            });
+    </script>
+</body>
+</html>
